@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 244" role="img" aria-labelledby="title desc">
+<title id="title">WakeBar architecture</title><desc id="desc">SwiftUI menu bar and Go CLI connect to a local helper, which manages macOS power settings.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#152a46"/><stop offset="1" stop-color="#111827"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#8ebeff"/></marker></defs>
+<rect width="760" height="244" rx="20" fill="url(#bg)"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif" fill="#e8f0fa">
+<text x="32" y="40" font-weight="700" font-size="17">One local control plane</text>
+<text x="728" y="39" text-anchor="end" font-size="12" fill="#9db0c8">NO NETWORK</text>
+<g fill="#203b5a" stroke="#4b709c"><rect x="32" y="65" width="169" height="61" rx="12"/><rect x="32" y="143" width="169" height="61" rx="12"/><rect x="300" y="89" width="200" height="90" rx="12"/><rect x="590" y="89" width="138" height="90" rx="12"/></g>
+<g font-size="15" font-weight="700"><text x="47" y="89">Menu bar</text><text x="47" y="168">CLI</text><text x="316" y="116">Go helper</text><text x="606" y="116">macOS</text></g>
+<g font-size="12" fill="#afc7e4"><text x="47" y="108">SwiftUI + AppKit</text><text x="47" y="187">wakebarctl</text><text x="316" y="136">launchd · validated calls</text><text x="316" y="153">owner-only socket</text><text x="606" y="137">pmset</text><text x="606" y="154">caffeinate</text></g>
+<g fill="none" stroke="#8ebeff" stroke-width="2" marker-end="url(#arrow)"><path d="M201 96 H250 V117 H297"/><path d="M201 174 H250 V151 H297"/><path d="M500 134 H587"/></g>
+<text x="252" y="83" font-size="11" fill="#9db0c8">UNIX</text>
+<text x="32" y="228" font-size="11.5" fill="#9db0c8">Local preferences stay local · no telemetry · no password stored</text>
+</g></svg>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+ <key>CFBundleName</key><string>WakeBar</string>
+ <key>CFBundleDisplayName</key><string>WakeBar</string>
+ <key>CFBundleIdentifier</key><string>com.alexgusev.wakebar</string>
+ <key>CFBundleExecutable</key><string>WakeBar</string>
+ <key>CFBundleIconFile</key><string>WakeBar.icns</string>
+ <key>CFBundlePackageType</key><string>APPL</string>
+ <key>CFBundleShortVersionString</key><string>1.1.5</string>
+ <key>CFBundleVersion</key><string>7</string>
+ <key>LSMinimumSystemVersion</key><string>26.0</string>
+ <key>LSUIElement</key><true/>
+ <key>NSHighResolutionCapable</key><true/>
+ <key>NSHumanReadableCopyright</key><string>WakeBar — локальная утилита</string>
+</dict></plist>

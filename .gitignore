@@ -1,0 +1,17 @@
+.DS_Store
+*.xcuserstate
+*.xcuserdata/
+*.app/
+*.zip
+*.dmg
+*.log
+/backend/wakebarctl
+/frontend/WakeBarUI
+/frontend/TimeSelectionTests
+/build/
+/release/
+/release-*/
+*.swp
+.env
+.env.*
+state.json
