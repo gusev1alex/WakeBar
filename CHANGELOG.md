@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.6
+
+- Idle mode now holds both system and display sleep assertions for the active power source.
+- Normal display-sleep locking is avoided while idle mode applies; manual lock and security policies remain effective.
+- Settings can update the existing helper without resetting preferences.
+- The build script always rebuilds the Go backend instead of packaging a stale executable.
+
 ## 1.1.5
 
 - Native translucent popover material without a heavy custom scrim.

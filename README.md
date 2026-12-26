@@ -3,7 +3,7 @@
   <h1>WakeBar</h1>
   <p>Keep your Mac awake on your terms.</p>
   <p>Native macOS menu bar utility · Go backend · SwiftUI / AppKit frontend</p>
-  <a href="https://github.com/gusev1alex/WakeBar/releases/tag/v1.1.5"><img alt="Download v1.1.5" src="https://img.shields.io/badge/download-v1.1.5-1877F2?style=flat-square"/></a>
+  <a href="https://github.com/gusev1alex/WakeBar/releases/tag/v1.1.6"><img alt="Download v1.1.6" src="https://img.shields.io/badge/download-v1.1.6-1877F2?style=flat-square"/></a>
   <img alt="macOS 26+" src="https://img.shields.io/badge/macOS-26%2B-20242D?style=flat-square"/>
   <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-arm64-20242D?style=flat-square"/>
   <img alt="Go backend" src="https://img.shields.io/badge/Go-backend-00ADD8?style=flat-square&logo=go&logoColor=white"/>
@@ -21,7 +21,7 @@ WakeBar puts power management in the macOS status bar, without a full-size app w
 | Control | Behavior |
 | --- | --- |
 | Lid close | Request that macOS remain awake when the lid is closed. Separate AC/battery preferences. |
-| Idle sleep | Keep the system awake while idle; the display may still sleep. |
+| Idle sleep | Keep both the system and display awake while idle, on the selected power source. |
 | Wake Up | Schedule a one-off wake at an exact minute, or select a 15-minute interval with the slider. |
 | Scheduled events | List existing events, cancel only events created by WakeBar. |
 | Native UI | Compact centered popover, system appearance, battery percentage, 80–120% scaling. |
@@ -30,10 +30,11 @@ WakeBar puts power management in the macOS status bar, without a full-size app w
 
 ## Install
 
-1. Download `WakeBar-1.1.5-macOS-arm64.zip` from [Releases](https://github.com/gusev1alex/WakeBar/releases/tag/v1.1.5).
+1. Download `WakeBar-1.1.6-macOS-arm64.zip` from [Releases](https://github.com/gusev1alex/WakeBar/releases/tag/v1.1.6).
 2. Extract `WakeBar.app` and move it to Applications.
 3. Launch it, click the moon in the macOS menu bar and choose **Install helper** (in Russian UI: «Установить помощник»). Read the Terminal prompt and authorize with your own administrator password. The helper is needed for system power-management operations.
-4. Choose AC or battery, then choose the desired sleep control. Open the gear to change scale or launch-at-login.
+4. When updating from an older version, use **Settings → Update helper** («Обновить помощник») to install the new power-management backend and preserve existing preferences.
+5. Choose AC or battery, then choose the desired sleep control. Open the gear to change scale or launch-at-login.
 
 The distributed build is Apple Silicon, macOS 26+, ad-hoc signed locally, **not notarized** or distributed through the App Store. macOS may decline to open it. Review the source and build locally if desired; do not disable Gatekeeper globally.
 
@@ -88,8 +89,8 @@ xcrun swiftc frontend/WakeTime.swift frontend/TimeSelectionTests.swift -o /tmp/w
 
 - `pmset disablesleep` is global; the helper applies the selected preference for the active power source. Lid-close suppression may also prevent idle sleep.
 - Wake events are requests to macOS, not a guarantee of waking from shutdown or with a closed lid. Verify them on your hardware under safe conditions.
-- FileVault and the lock screen remain in effect. WakeBar does not unlock a Mac or bypass authentication.
+- Idle mode prevents automatic display sleep and its resulting lock; manual locking, separate managed screen-saver/security policies and FileVault remain in effect. WakeBar does not unlock a Mac or bypass authentication.
 - Do not leave an awake Mac in a bag: restricted ventilation and battery discharge are real risks.
 - Uninstall the helper from Settings before removing the app. It restores managed baseline settings and removes only WakeBar-owned wake schedules.
 
-See [technical notes](docs/ARCHITECTURE.md) and [changelog](CHANGELOG.md). The v1.1.5 app and its layout were checked on Apple Silicon; physical lid-close and scheduled wake behavior still require hardware testing.
+See [technical notes](docs/ARCHITECTURE.md) and [changelog](CHANGELOG.md). The idle-mode assertions have been tested on Apple Silicon; hardware lid-close and scheduled wake behavior still require testing.

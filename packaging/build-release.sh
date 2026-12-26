@@ -4,7 +4,7 @@ PROJECT="$(cd "$(dirname "$0")/.." && pwd -P)"
 PACK="$PROJECT/packaging"
 # Compile backend first. Path arguments are explicit; no installation or power changes.
 BACK_BIN="$PROJECT/backend/wakebarctl"
-if [[ ! -x "$BACK_BIN" ]]; then (cd "$PROJECT/backend" && go build -trimpath -o "$BACK_BIN" .); fi
+(cd "$PROJECT/backend" && go build -trimpath -o "$BACK_BIN" .)
 RELEASE="${1:-$PROJECT/release}"
 APP="$RELEASE/WakeBar.app"
 if [[ -e "$APP" ]]; then printf 'Release bundle already exists: %s\nUse a new release folder for another build.\n' "$APP" >&2; exit 1; fi

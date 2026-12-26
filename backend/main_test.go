@@ -98,6 +98,13 @@ func testService(t *testing.T, baseline bool) (*Service, *fakeRunner, *fakeIdle)
 	s := &Service{run: r, idle: i, cfg: cfg, path: path, power: "unknown"}
 	return s, r, i
 }
+func TestIdleAssertionCommandKeepsDisplayAndSystemAwake(t *testing.T) {
+	cmd := idleAssertionCommand(12345)
+	if cmd.Path != "/usr/bin/caffeinate" || strings.Join(cmd.Args[1:], " ") != "-i -d -w 12345" {
+		t.Fatalf("unexpected assertion command: %v", cmd.Args)
+	}
+}
+
 func TestInitialUnmanaged(t *testing.T) {
 	s, r, _ := testService(t, true)
 	st, err := s.handle(Request{Action: "status"})

@@ -26,7 +26,7 @@ import (
 )
 
 const (
-	version    = "1.1"
+	version    = "1.1.6"
 	socketDir  = "/var/run/com.wakebar.helper"
 	socketPath = socketDir + "/control.sock"
 	dataDir    = "/Library/Application Support/WakeBar"
@@ -335,6 +335,16 @@ func (a *assertion) Stop() {
 	a.cmd = nil
 	a.done = nil
 }
+
+// Keep both the system and display awake while the selected idle policy is
+// active. Do not synthesize user input or modify password/screen-lock settings.
+// The assertions expire when the child or its owning helper exits.
+func idleAssertionCommand(ownerPID int) *exec.Cmd {
+	c := exec.Command("/usr/bin/caffeinate", "-i", "-d", "-w", strconv.Itoa(ownerPID))
+	c.Env = []string{"PATH=/usr/bin:/bin:/usr/sbin:/sbin", "LANG=C", "LC_ALL=C"}
+	return c
+}
+
 func (a *assertion) Set(want bool) error {
 	if a.cmd != nil {
 		select {
@@ -351,8 +361,7 @@ func (a *assertion) Set(want bool) error {
 	if a.cmd != nil {
 		return nil
 	}
-	c := exec.Command("/usr/bin/caffeinate", "-i", "-w", strconv.Itoa(os.Getpid()))
-	c.Env = []string{"PATH=/usr/bin:/bin:/usr/sbin:/sbin", "LANG=C", "LC_ALL=C"}
+	c := idleAssertionCommand(os.Getpid())
 	if err := c.Start(); err != nil {
 		return fmt.Errorf("Не удалось запретить сон при бездействии: %w", err)
 	}
@@ -790,7 +799,7 @@ func request(q Request) (State, error) {
 	return *resp.State, nil
 }
 
-const helpText = `WakeBar 1.1 — управление питанием Mac
+const helpText = `WakeBar 1.1.6 — управление питанием Mac
 
   wakebar status                  Состояние в JSON
   wakebar list                    Запланированные пробуждения
@@ -799,8 +808,8 @@ const helpText = `WakeBar 1.1 — управление питанием Mac
   wakebar cancel "2026-12-25 03:07" Отменить только событие WakeBar
   wakebar lid on ac               Запрет сна с закрытой крышкой от сети
   wakebar lid off battery         Разрешить сон с крышкой от батареи
-  wakebar idle on both            Запрет сна при бездействии от обоих источников
-  wakebar idle off both           Разрешить обычный сон при бездействии
+  wakebar idle on both            Запрет сна и отключения экрана при бездействии
+  wakebar idle off both           Вернуть обычный сон и таймер экрана
 
 Источники питания: ac (сеть), battery (аккумулятор), both (оба).
 Время — местное, точность до минуты. События других приложений нельзя отменить.

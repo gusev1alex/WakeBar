@@ -25,6 +25,7 @@ enum SleepMode: String, Sendable {
         self == .lid ? "При закрытии\nкрышки" : "При\nбездействии"
     }
     var icon: String { self == .lid ? "laptopcomputer" : "moon.zzz" }
+    var description: String { self == .lid ? "Не спать при закрытии крышки" : "Не спать и не выключать экран при бездействии" }
 }
 
 struct WakeEvent: Codable, Equatable, Identifiable, Sendable {
@@ -537,9 +538,9 @@ struct SleepCircle: View {
         }
         .buttonStyle(.plain)
         .disabled(!enabled || sources.isEmpty)
-        .accessibilityLabel("Не спать \(mode.title.lowercased())")
+        .accessibilityLabel(mode.description)
         .accessibilityValue(value)
-        .help(value)
+        .help("\(mode.description). \(value)")
         .animation(reduceMotion ? nil : .smooth(duration: 0.22), value: selectedCount)
     }
 }
@@ -831,7 +832,7 @@ struct WakeBarPanel: View {
             Label(controller.state.connected ? "Помощник подключён" : "Помощник недоступен", systemImage: controller.state.connected ? "checkmark.circle.fill" : "exclamationmark.circle")
                 .font(layout.font(13)).foregroundStyle(controller.state.connected ? palette.success : palette.secondary)
             if !controller.state.message.isEmpty { Text(controller.state.message).font(layout.font(11)).foregroundStyle(palette.secondary) }
-            Text("Запрет сна при закрытой крышке — системный режим; он также может предотвращать сон при бездействии. Флажки применяют правило при выбранном источнике питания.")
+            Text("Режим бездействия сохраняет Mac и дисплей активными, пока включён для текущего источника питания. Обычная автоматическая блокировка после отключения экрана не срабатывает. Ручная блокировка и системные политики остаются в силе. Режим закрытой крышки может также запрещать сон при бездействии.")
                 .font(layout.font(11)).foregroundStyle(palette.secondary).fixedSize(horizontal: false, vertical: true)
             Label {
                 Text("При закрытой крышке Mac продолжает работать и может перегреться в сумке. При работе от батареи следите за зарядом и температурой.")
@@ -845,7 +846,10 @@ struct WakeBarPanel: View {
                 .font(layout.font(11)).foregroundStyle(palette.secondary).fixedSize(horizontal: false, vertical: true)
             Button("Обновить состояние") { Task { await controller.refresh() } }.disabled(controller.busy)
             if !controller.state.connected { Button("Установить помощник…") { controller.openInstaller() } }
-            else { Button("Удалить помощник…") { controller.openUninstaller() }.foregroundStyle(palette.secondary) }
+            else {
+                Button("Обновить помощник…") { controller.openInstaller() }
+                Button("Удалить помощник…") { controller.openUninstaller() }.foregroundStyle(palette.secondary)
+            }
             Rectangle().fill(palette.separator).frame(height: layout.pt(0.8))
             Button(role: .destructive) { NSApplication.shared.terminate(nil) } label: {
                 Label("Выйти из WakeBar", systemImage: "power")
